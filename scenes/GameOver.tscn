@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d55d6totqiic"]
+
+[ext_resource type="FontFile" uid="uid://cjx61wf0thvjd" path="res://assets/fonts/Teko-Medium.ttf" id="1_6bcno"]
+[ext_resource type="Script" uid="uid://d0g4a1rirxhn2" path="res://src/game_over.gd" id="1_vuicl"]
+[ext_resource type="FontFile" uid="uid://pn6n4vf1f063" path="res://assets/fonts/Teko-Regular.ttf" id="2_qae0b"]
+
+[sub_resource type="Gradient" id="Gradient_6bcno"]
+offsets = PackedFloat32Array(0, 0.3, 0.44252872, 0.454023, 0.545977, 0.55172414, 0.65, 0.7758621, 0.875, 1)
+colors = PackedColorArray(0.70980394, 0.1764706, 0.41960785, 0.39215687, 0.18047471, 0.18047471, 0.18047471, 1, 0.44827586, 0.44827586, 0.44827586, 1, 0.2619794, 0.2619794, 0.2619794, 1, 0.545977, 0.545977, 0.545977, 1, 0.8677037, 0, 0.4119359, 1, 0.9828585, 0.5047313, 0.6805446, 0.5137255, 0.92028296, 0.39743587, 0.64565367, 1, 0.95554245, 0.66395456, 0.8023838, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 40
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qae0b"]
+gradient = SubResource("Gradient_6bcno")
+fill_from = Vector2(0, 0.26923078)
+fill_to = Vector2(1, 1)
+
+[node name="GameOver" type="Node2D" unique_id=116552153]
+script = ExtResource("1_vuicl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=577452707]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1996334572]
+position = Vector2(642.00006, 384.00003)
+scale = Vector2(20.8125, 13.546875)
+texture = SubResource("GradientTexture2D_qae0b")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=386255747]
+offset_left = 186.0
+offset_top = 14.0
+offset_right = 1058.0
+offset_bottom = 382.0
+theme_override_fonts/font = ExtResource("1_6bcno")
+theme_override_font_sizes/font_size = 256
+text = "Game Over"
+
+[node name="PlayAgain" type="Button" parent="CanvasLayer" unique_id=326174511]
+offset_left = 552.0
+offset_top = 344.0
+offset_right = 706.0
+offset_bottom = 421.0
+theme_override_fonts/font = ExtResource("2_qae0b")
+theme_override_font_sizes/font_size = 48
+text = "Play Again"
+
+[connection signal="pressed" from="CanvasLayer/PlayAgain" to="." method="_on_play_again_pressed"]

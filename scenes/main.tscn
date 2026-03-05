@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://5quhcnovxnp"]
+
+[ext_resource type="PackedScene" uid="uid://bpbm26tho3mxv" path="res://scenes/player/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://8mmm25po5fod" path="res://src/main.gd" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://btjkwlu3yy0y0" path="res://scenes/ball.tscn" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://tfmimsfr88qw" path="res://assets/arts/Board.png" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://5433mswa27vi" path="res://scenes/computer.tscn" id="4_jyhfs"]
+[ext_resource type="FontFile" uid="uid://duee6u8ru1kjt" path="res://assets/fonts/Teko-Bold.ttf" id="5_tbgi4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(1630, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(62, 722)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(205, 697)
+
+[node name="Main" type="Node2D" unique_id=1544409465]
+script = ExtResource("1_tefeu")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1185321027]
+position = Vector2(635.9999, 355.99997)
+scale = Vector2(1.605985, 1.6)
+texture = ExtResource("3_sugp2")
+
+[node name="COLLISIONS" type="Node2D" parent="." unique_id=431989801]
+metadata/_edit_lock_ = true
+
+[node name="UP" type="StaticBody2D" parent="COLLISIONS" unique_id=1535269919]
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="COLLISIONS/UP" unique_id=1886133879]
+position = Vector2(618, -13)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="DOWN" type="StaticBody2D" parent="COLLISIONS" unique_id=453366417]
+position = Vector2(5, 746)
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="COLLISIONS/DOWN" unique_id=931729931]
+position = Vector2(618, -13)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Left" type="Area2D" parent="COLLISIONS" unique_id=1057792700]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="COLLISIONS/Left" unique_id=164132412]
+position = Vector2(-72, 360)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Right" type="Area2D" parent="COLLISIONS" unique_id=2046313117]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="COLLISIONS/Right" unique_id=5691244]
+position = Vector2(1384, 360)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="Player" parent="." unique_id=2102597822 instance=ExtResource("1_o5qli")]
+position = Vector2(8, 368)
+collision_mask = 10
+motion_mode = 1
+speed = 150
+
+[node name="Ball" parent="." unique_id=420577793 instance=ExtResource("2_0wfyh")]
+unique_name_in_owner = true
+position = Vector2(632, 352)
+
+[node name="Computer" parent="." unique_id=1715236202 instance=ExtResource("4_jyhfs")]
+position = Vector2(1272, 256)
+motion_mode = 1
+
+[node name="Scores" type="Control" parent="." unique_id=246031541]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="playerScore" type="Label" parent="Scores" unique_id=973448256]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 8.0
+offset_right = 608.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="enemyScore" type="Label" parent="Scores" unique_id=242307511]
+layout_mode = 0
+offset_left = 664.0
+offset_top = 8.0
+offset_right = 680.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[connection signal="body_entered" from="COLLISIONS/Left" to="." method="_on_left_body_entered"]
+[connection signal="body_entered" from="COLLISIONS/Right" to="." method="_on_right_body_entered"]

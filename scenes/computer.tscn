@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5433mswa27vi"]
+
+[ext_resource type="Script" uid="uid://cao6862dmrfts" path="res://src/computer.gd" id="1_8pqrt"]
+[ext_resource type="Texture2D" uid="uid://cf44b8wdi0lbk" path="res://assets/arts/Computer.png" id="1_om4aa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8pqrt"]
+size = Vector2(16, 120)
+
+[node name="Computer" type="CharacterBody2D" unique_id=1715236202]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_8pqrt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063730381]
+texture = ExtResource("1_om4aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1636646144]
+shape = SubResource("RectangleShape2D_8pqrt")
+debug_color = Color(0.9784439, 0, 0.3999081, 0.41960785)
