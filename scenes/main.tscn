@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://tfmimsfr88qw" path="res://assets/arts/Board.png" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://5433mswa27vi" path="res://scenes/computer.tscn" id="4_jyhfs"]
 [ext_resource type="FontFile" uid="uid://duee6u8ru1kjt" path="res://assets/fonts/Teko-Bold.ttf" id="5_tbgi4"]
+[ext_resource type="FontFile" uid="uid://darjalaksved2" path="res://assets/fonts/Teko-SemiBold.ttf" id="7_o6xl0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
 size = Vector2(1630, 20)
@@ -62,20 +63,6 @@ collision_mask = 2
 position = Vector2(1384, 360)
 shape = SubResource("RectangleShape2D_jyhfs")
 
-[node name="Player" parent="." unique_id=2102597822 instance=ExtResource("1_o5qli")]
-position = Vector2(8, 368)
-collision_mask = 10
-motion_mode = 1
-speed = 150
-
-[node name="Ball" parent="." unique_id=420577793 instance=ExtResource("2_0wfyh")]
-unique_name_in_owner = true
-position = Vector2(632, 352)
-
-[node name="Computer" parent="." unique_id=1715236202 instance=ExtResource("4_jyhfs")]
-position = Vector2(1272, 256)
-motion_mode = 1
-
 [node name="Scores" type="Control" parent="." unique_id=246031541]
 layout_mode = 3
 anchors_preset = 0
@@ -102,5 +89,36 @@ theme_override_fonts/font = ExtResource("5_tbgi4")
 theme_override_font_sizes/font_size = 32
 text = "0"
 
+[node name="Health" type="ProgressBar" parent="Scores" unique_id=574794512]
+modulate = Color(0.8281432, 0.1779798, 0.11329172, 1)
+layout_mode = 0
+offset_left = -1.0
+offset_top = 4.0
+offset_right = 340.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.18836355, 1, 0.9620734, 1)
+theme_override_fonts/font = ExtResource("7_o6xl0")
+theme_override_font_sizes/font_size = 32
+value = 100.0
+
+[node name="Player" parent="." unique_id=2102597822 instance=ExtResource("1_o5qli")]
+position = Vector2(8, 368)
+collision_mask = 10
+motion_mode = 1
+speed = 150
+
+[node name="Ball" parent="." unique_id=420577793 instance=ExtResource("2_0wfyh")]
+unique_name_in_owner = true
+position = Vector2(632, 352)
+
+[node name="Computer" parent="." unique_id=1715236202 instance=ExtResource("4_jyhfs")]
+position = Vector2(1272, 256)
+motion_mode = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=611335453]
+one_shot = true
+
 [connection signal="body_entered" from="COLLISIONS/Left" to="." method="_on_left_body_entered"]
 [connection signal="body_entered" from="COLLISIONS/Right" to="." method="_on_right_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

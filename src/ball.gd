@@ -5,7 +5,8 @@ class_name BALL
 
 
 func _ready() -> void:
-	start()
+	#start()
+	$"../Timer".start()
 
 func start():
 	var angle = randf_range(deg_to_rad(30), deg_to_rad(60))

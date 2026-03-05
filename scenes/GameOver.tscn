@@ -25,20 +25,38 @@ position = Vector2(642.00006, 384.00003)
 scale = Vector2(20.8125, 13.546875)
 texture = SubResource("GradientTexture2D_qae0b")
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=386255747]
-offset_left = 186.0
-offset_top = 14.0
-offset_right = 1058.0
-offset_bottom = 382.0
+[node name="GameOver" type="Label" parent="CanvasLayer" unique_id=386255747]
+offset_left = 212.0
+offset_top = 79.0
+offset_right = 1084.0
+offset_bottom = 447.0
 theme_override_fonts/font = ExtResource("1_6bcno")
 theme_override_font_sizes/font_size = 256
 text = "Game Over"
 
+[node name="HighesScore" type="Label" parent="CanvasLayer" unique_id=2055999712]
+offset_left = 25.0
+offset_top = 510.0
+offset_right = 345.0
+offset_bottom = 614.0
+theme_override_fonts/font = ExtResource("1_6bcno")
+theme_override_font_sizes/font_size = 72
+text = "Highest Score: "
+
+[node name="CurrentScore" type="Label" parent="CanvasLayer" unique_id=1444498443]
+offset_left = 871.0
+offset_top = 510.0
+offset_right = 1212.0
+offset_bottom = 614.0
+theme_override_fonts/font = ExtResource("1_6bcno")
+theme_override_font_sizes/font_size = 72
+text = "Current Score: "
+
 [node name="PlayAgain" type="Button" parent="CanvasLayer" unique_id=326174511]
-offset_left = 552.0
-offset_top = 344.0
-offset_right = 706.0
-offset_bottom = 421.0
+offset_left = 546.0
+offset_top = 510.0
+offset_right = 700.0
+offset_bottom = 587.0
 theme_override_fonts/font = ExtResource("2_qae0b")
 theme_override_font_sizes/font_size = 48
 text = "Play Again"
